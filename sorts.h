@@ -1,7 +1,7 @@
 /*
  * sorts.h
  *
- * Created on: 12/11/2026
+ * Created on: 20/09/2026
  * Author: Julio Cesar Hdez.
  */
 
@@ -25,167 +25,164 @@ public:
     vector<T> mergeSort(const vector<T>&, int);
 };
 
-// Compara dos jugadores segÃºn el criterio.
-// Mejor caso: O(1).
+// Compara dos jugadores según el criterio indicado.
+// Regresa -1 si el primero es menor, 1 si es mayor y 0 si son iguales.
+// Mejor caso: O(1), difieren en la primera comparación.
 // Caso promedio: O(1).
-// Peor caso: O(1).
+// Peor caso: O(1), son iguales y se hacen ambas comparaciones.
 template <class T>
-int Sorts<T>::comparar(T jugador1, T jugador2, int criterio) {
+int Sorts<T>::comparar(T jugador1, T jugador2, int criterio) { // O(1)
 
-    // El switch selecciona un criterio en tiempo constante.
-    switch (criterio) {
+    switch (criterio) { // O(1)
         case 1:
-            if (jugador1.getNombre() < jugador2.getNombre()) return -1;
-            if (jugador1.getNombre() > jugador2.getNombre()) return 1;
-            break;
+            if (jugador1.getNombre() < jugador2.getNombre()) return -1; // O(1)
+            if (jugador1.getNombre() > jugador2.getNombre()) return 1; // O(1)
+            break; // O(1)
 
         case 2:
-            if (jugador1.getEquipo() < jugador2.getEquipo()) return -1;
-            if (jugador1.getEquipo() > jugador2.getEquipo()) return 1;
-            break;
+            if (jugador1.getEquipo() < jugador2.getEquipo()) return -1; // O(1)
+            if (jugador1.getEquipo() > jugador2.getEquipo()) return 1; // O(1)
+            break; // O(1)
 
         case 3:
-            if (jugador1.getPosicion() < jugador2.getPosicion()) return -1;
-            if (jugador1.getPosicion() > jugador2.getPosicion()) return 1;
-            break;
+            if (jugador1.getPosicion() < jugador2.getPosicion()) return -1; // O(1)
+            if (jugador1.getPosicion() > jugador2.getPosicion()) return 1; // O(1)
+            break; // O(1)
 
         case 4:
-            if (jugador1.getEdad() < jugador2.getEdad()) return -1;
-            if (jugador1.getEdad() > jugador2.getEdad()) return 1;
-            break;
+            if (jugador1.getEdad() < jugador2.getEdad()) return -1; // O(1)
+            if (jugador1.getEdad() > jugador2.getEdad()) return 1; // O(1)
+            break; // O(1)
 
         case 5:
-            if (jugador1.getAltura() < jugador2.getAltura()) return -1;
-            if (jugador1.getAltura() > jugador2.getAltura()) return 1;
-            break;
+            if (jugador1.getAltura() < jugador2.getAltura()) return -1; // O(1)
+            if (jugador1.getAltura() > jugador2.getAltura()) return 1; // O(1)
+            break; // O(1)
 
         case 6:
-            if (jugador1.getPuntos() < jugador2.getPuntos()) return -1;
-            if (jugador1.getPuntos() > jugador2.getPuntos()) return 1;
-            break;
+            if (jugador1.getPuntos() < jugador2.getPuntos()) return -1; // O(1)
+            if (jugador1.getPuntos() > jugador2.getPuntos()) return 1; // O(1)
+            break; // O(1)
 
         case 7:
-            if (jugador1.getRebotes() < jugador2.getRebotes()) return -1;
-            if (jugador1.getRebotes() > jugador2.getRebotes()) return 1;
-            break;
+            if (jugador1.getRebotes() < jugador2.getRebotes()) return -1; // O(1)
+            if (jugador1.getRebotes() > jugador2.getRebotes()) return 1; // O(1)
+            break; // O(1)
 
         case 8:
-            if (jugador1.getAsistencias() < jugador2.getAsistencias()) return -1;
-            if (jugador1.getAsistencias() > jugador2.getAsistencias()) return 1;
-            break;
+            if (jugador1.getAsistencias() < jugador2.getAsistencias()) return -1; // O(1)
+            if (jugador1.getAsistencias() > jugador2.getAsistencias()) return 1; // O(1)
+            break; // O(1)
     }
 
-    return 0;
+    return 0; // O(1)
 }
 
-// Copia los elementos del arreglo auxiliar.
+// Copia los elementos del arreglo auxiliar B al arreglo A en el rango [low, high].
 // Mejor caso: O(n).
 // Caso promedio: O(n).
 // Peor caso: O(n).
 template <class T>
 void Sorts<T>::copyArray(vector<T>& A, vector<T>& B,
-                         int low, int high) {
+                         int low, int high) { // O(n)
 
-    // Recorre todos los elementos del segmento.
     for (int i = low; i <= high; i++) { // O(n)
         A[i] = B[i]; // O(1)
     }
 }
 
-// Mezcla dos mitades ordenadas.
+// Mezcla dos mitades ya ordenadas de A ([low, mid] y [mid + 1, high])
+// en el arreglo auxiliar B, y luego copia el resultado de vuelta a A.
 // Mejor caso: O(n).
 // Caso promedio: O(n).
 // Peor caso: O(n).
 template <class T>
 void Sorts<T>::mergeArray(vector<T>& A, vector<T>& B,
                           int low, int mid, int high,
-                          int criterio) {
+                          int criterio) { // O(n)
 
-    int i_izquierda = low;
-    int i_derecha = mid + 1;
-    int i_ordenando = low;
+    int i_izquierda = low; // O(1)
+    int i_derecha = mid + 1; // O(1)
+    int i_ordenando = low; // O(1)
 
-    // Compara y coloca elementos de ambas mitades.
-    // En total, cada elemento se procesa una vez: O(n).
+    // Compara los elementos actuales de ambas mitades y coloca el menor en B.
     while (i_izquierda <= mid && i_derecha <= high) { // O(n)
 
-        // Comparar dos jugadores: O(1).
-        if (comparar(A[i_izquierda], A[i_derecha], criterio) <= 0) {
+        if (comparar(A[i_izquierda], A[i_derecha], criterio) <= 0) { // O(1)
             B[i_ordenando] = A[i_izquierda]; // O(1)
-            i_izquierda++;
+            i_izquierda++; // O(1)
         } else {
             B[i_ordenando] = A[i_derecha]; // O(1)
-            i_derecha++;
+            i_derecha++; // O(1)
         }
 
-        i_ordenando++;
+        i_ordenando++; // O(1)
     }
 
-    // Copia los elementos restantes de la mitad izquierda.
+    // Copia los elementos que sobraron de la mitad izquierda.
     while (i_izquierda <= mid) { // O(n)
         B[i_ordenando] = A[i_izquierda]; // O(1)
-        i_izquierda++;
-        i_ordenando++;
+        i_izquierda++; // O(1)
+        i_ordenando++; // O(1)
     }
 
-    // Copia los elementos restantes de la mitad derecha.
+    // Copia los elementos que sobraron de la mitad derecha.
     while (i_derecha <= high) { // O(n)
         B[i_ordenando] = A[i_derecha]; // O(1)
-        i_derecha++;
-        i_ordenando++;
+        i_derecha++; // O(1)
+        i_ordenando++; // O(1)
     }
 
-    // Copiar el segmento ordenado: O(n).
-    copyArray(A, B, low, high);
+    // Regresa el segmento ya ordenado al arreglo original.
+    copyArray(A, B, low, high); // O(n)
 }
 
-// Divide recursivamente el arreglo.
+// Divide el arreglo recursivamente por la mitad hasta llegar a un solo elemento,
+// y después mezcla las mitades ordenadas.
 // Mejor caso: O(n log n).
 // Caso promedio: O(n log n).
 // Peor caso: O(n log n).
-// Espacio auxiliar: O(log n) por la recursiÃ³n.
 template <class T>
 void Sorts<T>::mergeSplit(vector<T>& A, vector<T>& B,
-                          int low, int high, int criterio) {
+                          int low, int high, int criterio) { // O(n log n)
 
     if (low < high) { // O(1)
 
         int mitad = (low + high) / 2; // O(1)
 
-        // Ordenar la mitad izquierda.
-        mergeSplit(A, B, low, mitad, criterio);
+        // Ordena la mitad izquierda.
+        mergeSplit(A, B, low, mitad, criterio); // O(n log n)
 
-        // Ordenar la mitad derecha.
-        mergeSplit(A, B, mitad + 1, high, criterio);
+        // Ordena la mitad derecha.
+        mergeSplit(A, B, mitad + 1, high, criterio); // O(n log n)
 
-        // Mezclar las mitades ordenadas: O(n).
-        mergeArray(A, B, low, mitad, high, criterio);
+        // Mezcla ambas mitades ya ordenadas.
+        mergeArray(A, B, low, mitad, high, criterio); // O(n)
     }
 }
 
-// Ordena el arreglo mediante Merge Sort.
+// Ordena una copia del vector recibido con Merge Sort según el criterio indicado
+// y la regresa, sin modificar el vector original.
 // Mejor caso: O(n log n).
 // Caso promedio: O(n log n).
 // Peor caso: O(n log n).
-// Espacio auxiliar: O(n) por los vectores utilizados.
+// Espacio auxiliar: O(n).
 template <class T>
 vector<T> Sorts<T>::mergeSort(const vector<T>& source,
-                              int criterio) {
+                              int criterio) { // O(n log n)
 
-    // Copiar el arreglo original: O(n).
-    vector<T> v(source);
+    // Copia del vector original para no modificarlo.
+    vector<T> v(source); // O(n)
 
-    // Crear el vector auxiliar: O(n).
-    vector<T> tmp(v.size());
+    // Vector auxiliar que usa la mezcla.
+    vector<T> tmp(v.size()); // O(n)
 
-    // Verificar si el vector contiene elementos: O(1).
-    if (!v.empty()) {
+    if (!v.empty()) { // O(1)
 
-        // Ordenar mediante Merge Sort: O(n log n).
-        mergeSplit(v, tmp, 0, v.size() - 1, criterio);
+        mergeSplit(v, tmp, 0, v.size() - 1, criterio); // O(n log n)
     }
 
-    return v; // O(1) al retornar por movimiento en condiciones habituales.
+    return v; // O(1)
 }
 
 #endif /* SORTS_H_ */
