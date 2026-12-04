@@ -2,7 +2,7 @@
 /*
  * main.cpp
  *
- * Created on: 12/11/2026
+ * Created on: 20/09/2026
  * Author: Julio Cesar Hdez.
  */
 
@@ -37,7 +37,6 @@ public:
     }
 
     // Inserta un jugador en los ocho indices.
-    // Tiempo: O(log n), porque se realizan ocho inserciones AVL.
     void add(Jugador jugador) {
         nombre.add(jugador);
         equipo.add(jugador);
@@ -50,7 +49,6 @@ public:
     }
 
     // Elimina un jugador de los ocho indices.
-    // Tiempo: O(log n + k), considerando la busqueda entre duplicados.
     void remove(Jugador jugador) {
         nombre.remove(jugador);
         equipo.remove(jugador);
@@ -63,7 +61,6 @@ public:
     }
 
     // Busca jugadores dependiendo del criterio seleccionado.
-    // Tiempo: O(log n + k).
     vector<Jugador> search(Jugador jugador, int criterio) {
         switch (criterio) {
             case 1:
@@ -105,7 +102,6 @@ void mostrarCriterios() {
 }
 
 // Muestra los jugadores en una tabla organizada.
-// Tiempo: O(n).
 void mostrarJugadores(const vector<Jugador>& jugadores) {
 
     if (jugadores.empty()) {
@@ -169,7 +165,6 @@ bool convertirDouble(string cadena, double& valor) {
 }
 
 // Convierte una linea del archivo en un objeto Jugador.
-// Tiempo: O(L), donde L es la longitud de la linea.
 bool convertirJugador(string linea, Jugador& jugador) {
     string campos[8];
     stringstream aux(linea);
@@ -203,7 +198,6 @@ bool convertirJugador(string linea, Jugador& jugador) {
 }
 
 // Carga los jugadores desde el archivo.
-// Tiempo: O(n log n), por las inserciones en los ocho AVL.
 void cargarJugadores(string archivo, vector<Jugador>& jugadores,
                      Indices& indices) {
 
@@ -232,7 +226,6 @@ void cargarJugadores(string archivo, vector<Jugador>& jugadores,
 }
 
 // Guarda los jugadores en un archivo.
-// Tiempo: O(n).
 void guardarJugadores(string archivo, const vector<Jugador>& jugadores) {
     ofstream salida(archivo.c_str());
 
@@ -366,11 +359,29 @@ void mostrarMenu() {
     cout << "Selecciona una opcion: ";
 }
 
-// --------------------------------------------------
-// Funcion principal
-// --------------------------------------------------
-
-int main() {
+// Carga los jugadores y atiende el menú hasta que el usuario sale.
+// n es el número de jugadores.
+//
+// Costo de cada opción del menú:
+//   1. Mostrar:  mejor O(1), promedio O(n), peor O(n).
+//   2. Ordenar:  mejor O(n log n), promedio O(n log n), peor O(n log n).
+//   3. Buscar:   mejor O(1), promedio O(log n), peor O(n).
+//   4. Agregar:  mejor O(1), promedio O(log n), peor O(log n).
+//   5. Eliminar: mejor O(n), promedio O(n), peor O(n)
+//                (la búsqueda y el borrado en los AVL son O(log n) en promedio,
+//                 pero borrar del vector con erase es O(n)).
+//   6. Guardar:  mejor O(1), promedio O(n), peor O(n).
+//   7. Salir:    mejor O(1), promedio O(n), peor O(n).
+//
+// Complejidad final del programa:
+// Mejor caso: O(n), se carga el archivo con claves repetidas (cada inserción
+//             es O(1)) y el usuario sale de inmediato, guardando en O(n).
+// Caso promedio: O(n log n), la carga inicial cuesta O(n log n) y
+//             las opciones del menú cuestan O(n) o menos en promedio,
+//             por lo que la carga domina.
+// Peor caso: O(n log n), tanto la carga inicial como la opción más costosa
+//             del menú (ordenar) son O(n log n).
+int main() { // O(n log n)
 
     vector<Jugador> jugadores;
     Indices indices;
@@ -411,7 +422,6 @@ int main() {
                     break;
                 }
 
-                // Tiempo: O(n log n).
                 vector<Jugador> ordenados =
                     ordenamiento.mergeSort(jugadores, criterio);
 
@@ -459,7 +469,6 @@ int main() {
 
                 Jugador clave = crearClave(entrada, criterio);
 
-                // Tiempo: O(log n + k).
                 vector<Jugador> resultado = indices.search(clave, criterio);
 
                 cout << "\nResultados de la busqueda:\n";
@@ -542,7 +551,6 @@ int main() {
                 break;
         }
 
-    } while (opcion != 7);
-
+    } while (opcion != 7); // O(1) por iteración, la complejidad lo define la opción elegida
     return 0;
 }
